@@ -1,0 +1,416 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.app.docker_container.backend[0][0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "backend" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = (known after apply)
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m memory_reservation                          = 0
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "devops-portfolio-backend-dev-0"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "unless-stopped"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck {
+          [32m+[0m[0m interval       = "15s"
+          [32m+[0m[0m retries        = 3
+          [32m+[0m[0m start_interval = "0s"
+          [32m+[0m[0m start_period   = "30s"
+          [32m+[0m[0m test           = [
+              [32m+[0m[0m "CMD-SHELL",
+              [32m+[0m[0m "curl -f http://localhost:5000/health || exit 1",
+            ]
+          [32m+[0m[0m timeout        = "5s"
+        }
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "managed-by"
+          [32m+[0m[0m value = "terraform"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "replica"
+          [32m+[0m[0m value = "0"
+        }
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases      = [
+              [32m+[0m[0m "backend-0",
+            ]
+          [32m+[0m[0m name         = "devops-portfolio-app-dev"
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m ports {
+          [32m+[0m[0m external = 5000
+          [32m+[0m[0m internal = 5000
+          [32m+[0m[0m ip       = "0.0.0.0"
+          [32m+[0m[0m protocol = "tcp"
+        }
+    }
+
+[1m  # module.app.docker_container.frontend[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "frontend" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (known after apply)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = (known after apply)
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m memory_reservation                          = 0
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "devops-portfolio-frontend-dev"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "unless-stopped"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck {
+          [32m+[0m[0m interval       = "15s"
+          [32m+[0m[0m retries        = 3
+          [32m+[0m[0m start_interval = "0s"
+          [32m+[0m[0m start_period   = "10s"
+          [32m+[0m[0m test           = [
+              [32m+[0m[0m "CMD-SHELL",
+              [32m+[0m[0m "wget -q --spider http://localhost/ || exit 1",
+            ]
+          [32m+[0m[0m timeout        = "5s"
+        }
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "managed-by"
+          [32m+[0m[0m value = "terraform"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases      = [
+              [32m+[0m[0m "frontend",
+            ]
+          [32m+[0m[0m name         = "devops-portfolio-app-dev"
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m ports {
+          [32m+[0m[0m external = 8080
+          [32m+[0m[0m internal = 80
+          [32m+[0m[0m ip       = "0.0.0.0"
+          [32m+[0m[0m protocol = "tcp"
+        }
+    }
+
+[1m  # module.app.docker_container.postgres[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "postgres" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = (known after apply)
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m memory_reservation                          = 0
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "devops-portfolio-postgres-dev"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "unless-stopped"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck {
+          [32m+[0m[0m interval       = "10s"
+          [32m+[0m[0m retries        = 5
+          [32m+[0m[0m start_interval = "0s"
+          [32m+[0m[0m start_period   = "20s"
+          [32m+[0m[0m test           = [
+              [32m+[0m[0m "CMD-SHELL",
+              [32m+[0m[0m "pg_isready -U postgres",
+            ]
+          [32m+[0m[0m timeout        = "5s"
+        }
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "managed-by"
+          [32m+[0m[0m value = "terraform"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases      = [
+              [32m+[0m[0m "postgres",
+            ]
+          [32m+[0m[0m name         = "devops-portfolio-app-dev"
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m volumes {
+          [32m+[0m[0m container_path = "/var/lib/postgresql/data"
+          [32m+[0m[0m volume_name    = "devops-portfolio-postgres-dev"
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # module.app.docker_image.backend[0m will be created
+[0m  [32m+[0m[0m resource "docker_image" "backend" {
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m image_id     = (known after apply)
+      [32m+[0m[0m keep_locally = true
+      [32m+[0m[0m name         = "python:3.12-slim"
+      [32m+[0m[0m repo_digest  = (known after apply)
+    }
+
+[1m  # module.app.docker_image.frontend[0m will be created
+[0m  [32m+[0m[0m resource "docker_image" "frontend" {
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m image_id     = (known after apply)
+      [32m+[0m[0m keep_locally = true
+      [32m+[0m[0m name         = "nginx:alpine"
+      [32m+[0m[0m repo_digest  = (known after apply)
+    }
+
+[1m  # module.app.docker_image.postgres[0m will be created
+[0m  [32m+[0m[0m resource "docker_image" "postgres" {
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m image_id     = (known after apply)
+      [32m+[0m[0m keep_locally = true
+      [32m+[0m[0m name         = "postgres:16-alpine"
+      [32m+[0m[0m repo_digest  = (known after apply)
+    }
+
+[1m  # module.network.docker_network.app_network[0m will be created
+[0m  [32m+[0m[0m resource "docker_network" "app_network" {
+      [32m+[0m[0m driver      = "bridge"
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m internal    = (known after apply)
+      [32m+[0m[0m ipam_driver = "default"
+      [32m+[0m[0m name        = "devops-portfolio-app-dev"
+      [32m+[0m[0m options     = (known after apply)
+      [32m+[0m[0m scope       = (known after apply)
+
+      [32m+[0m[0m ipam_config {
+          [32m+[0m[0m gateway  = "172.20.0.1"
+          [32m+[0m[0m subnet   = "172.20.0.0/16"
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "managed-by"
+          [32m+[0m[0m value = "terraform"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+    }
+
+[1m  # module.network.docker_network.monitoring_network[0m will be created
+[0m  [32m+[0m[0m resource "docker_network" "monitoring_network" {
+      [32m+[0m[0m driver      = "bridge"
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m internal    = (known after apply)
+      [32m+[0m[0m ipam_driver = "default"
+      [32m+[0m[0m name        = "devops-portfolio-monitoring-dev"
+      [32m+[0m[0m options     = (known after apply)
+      [32m+[0m[0m scope       = (known after apply)
+
+      [32m+[0m[0m ipam_config {
+          [32m+[0m[0m gateway  = "172.21.0.1"
+          [32m+[0m[0m subnet   = "172.21.0.0/16"
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+    }
+
+[1m  # module.storage.docker_volume.grafana_data[0m will be created
+[0m  [32m+[0m[0m resource "docker_volume" "grafana_data" {
+      [32m+[0m[0m driver     = "local"
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m mountpoint = (known after apply)
+      [32m+[0m[0m name       = "devops-portfolio-grafana-dev"
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "component"
+          [32m+[0m[0m value = "monitoring"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+    }
+
+[1m  # module.storage.docker_volume.postgres_data[0m will be created
+[0m  [32m+[0m[0m resource "docker_volume" "postgres_data" {
+      [32m+[0m[0m driver     = "local"
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m mountpoint = (known after apply)
+      [32m+[0m[0m name       = "devops-portfolio-postgres-dev"
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "component"
+          [32m+[0m[0m value = "database"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "managed-by"
+          [32m+[0m[0m value = "terraform"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+    }
+
+[1m  # module.storage.docker_volume.prometheus_data[0m will be created
+[0m  [32m+[0m[0m resource "docker_volume" "prometheus_data" {
+      [32m+[0m[0m driver     = "local"
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m mountpoint = (known after apply)
+      [32m+[0m[0m name       = "devops-portfolio-prometheus-dev"
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "component"
+          [32m+[0m[0m value = "monitoring"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "environment"
+          [32m+[0m[0m value = "dev"
+        }
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "project"
+          [32m+[0m[0m value = "devops-portfolio"
+        }
+    }
+
+[1mPlan:[0m [0m11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m app_network            = "devops-portfolio-app-dev"
+  [32m+[0m[0m app_url                = "http://localhost:8080"
+  [32m+[0m[0m backend_containers     = [
+      [32m+[0m[0m (known after apply),
+    ]
+  [32m+[0m[0m infrastructure_summary = {
+      [32m+[0m[0m app_url     = "http://localhost:8080"
+      [32m+[0m[0m environment = "dev"
+      [32m+[0m[0m managed_by  = "terraform"
+      [32m+[0m[0m project     = "devops-portfolio"
+      [32m+[0m[0m replicas    = 1
+    }
+  [32m+[0m[0m monitoring_network     = "devops-portfolio-monitoring-dev"
+  [32m+[0m[0m postgres_volume        = "devops-portfolio-postgres-dev"
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
