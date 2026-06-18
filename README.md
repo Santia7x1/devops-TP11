@@ -43,3 +43,5 @@ modules/
 ├── network/   → redes Docker con subnets dedicadas
 ├── storage/   → volúmenes persistentes con labels
 └── app/       → contenedores con healthchecks y dependencias
+---------
+El concepto central del TP11 es el “state file”: Terraform no ejecuta comandos directamente contra la infraestructura, sino que compara el estado deseado (tu código HCL) contra el estado actual (lo que está en `terraform.tfstate`) y calcula solo los cambios necesarios. Eso significa que si corrés `terraform apply` dos veces sin cambiar nada, la segunda vez no hace nada. Y si alguien modifica la infraestructura manualmente fuera de Terraform, el próximo `terraform plan` te muestra la diferencia. Por eso el `terraform.tfstate` es el archivo más importante del proyecto y nunca debe ir al repositorio: contiene contraseñas, IPs y otros datos sensibles en texto plano.
